@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>with bot</title>
+    <link rel="stylesheet" href="design.css">
+    <style>
+        /* ====== Global Styles ====== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;/*x-axis*/
+    align-items: center;/*y-axis*/
+    min-height: 100vh;
+    background: linear-gradient(to right,#55285b, #F46036);
+}
+
+#gameContainer {
+    background-color: #e7d7d7;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);/*0-Xaxis/10-Yaxis/20-blur*/
+    text-align: center;
+    width: 350px;
+}
+
+/* ====== Title ====== */
+#gameContainer h1,p {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+/* ====== Grid ====== */
+#cellContainer {
+    display: grid;
+    grid-template-columns: repeat(3, 80px);
+    grid-template-rows: repeat(3, 80px);
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.cell {
+    background-color: #f0f0f0;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.cell:hover {
+    transform: scale(1.05);
+    background-color: #bd9c9c;
+}
+
+/* ====== Status ====== */
+#status {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+/* ====== Scoreboard ====== */
+#score, #score2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* ====== Buttons ====== */
+#reset {
+    padding: 10px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #ad3349;
+    color: white;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+#reset:hover {
+    background-color: #4a0511;
+    transform: scale(1.05);
+}
+
+/* ====== Responsive ======on other devices */
+@media (max-width: 400px) {
+    #cellContainer {
+        grid-template-columns: repeat(3, 70px);
+        grid-template-rows: repeat(3, 70px);
+    }
+
+    .cell {
+        font-size: 30px;
+    }
+
+    #gameContainer {
+        width: 90%;
+        padding: 20px;
+    }
+}
+    </style>
+    
+</head>
+<body>
+    
+    <div id="gameContainer">
+        <h1>Tic Tac Toe</h1> 
+        <div id="cellContainer">
+            <div data-index="0" class="cell" ></div>
+            <div data-index="1" class="cell"></div>
+            <div data-index="2" class="cell"></div>
+            <div data-index="3" class="cell"></div>
+            <div data-index="4" class="cell"></div>
+            <div data-index="5" class="cell"></div>
+            <div data-index="6" class="cell"></div>
+            <div data-index="7" class="cell"></div>
+            <div data-index="8" class="cell"></div>
+        </div>
+        <h2 id="status">X turn!</h2><br>
+        <p id="score2"></p>
+        <button id="reset">Reset Game</button>
+        <script src="logic1Pla.js"></script>
+        
+    </div>
+</body>
+</html>

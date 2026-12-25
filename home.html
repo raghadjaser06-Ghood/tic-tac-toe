@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe</title>
+    <style>
+        /* Reset بعض الخصائص الأساسية */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, #ffe6f0, #fff1b3);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 50px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease;
+}
+
+.home-container h1 {
+    font-size: 3rem;
+    color: #ff4d6d;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px #ffe6f0;
+}
+
+.home-container p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.buttons .btn {
+    display: inline-block;
+    background-color: #ff99cc;
+    color: #fff;
+    font-size: 1.5rem;
+    padding: 15px 40px;
+    margin: 15px;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.buttons .btn:hover {
+    transform: scale(1.1);
+    background-color: #ff4d6d;
+}
+
+/* حركة دخول الصفحة */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+    </style>
+</head>
+
+<body style="text-align: center;">
+     <div class="home-container">
+        <h1>Welcome to TIC TAC TOE!</h1>
+        <p>Choose your game mode:</p>
+        <div class="buttons">
+            <a href="game1play.html" class="btn">1 Player</a>
+            <a href="game.html" class="btn">2 Players</a>
+        </div>
+    </div>
+
+</body>
+
+</html>
