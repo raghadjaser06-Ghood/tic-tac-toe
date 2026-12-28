@@ -3,6 +3,7 @@ let currentPlayer = "x";
 let gameOver = false;
 var scoreU=0;
 var scoreBot=0;
+let botTimer = null; // null = البوت مش عم بفكر
 
 const resetBtn = document.getElementById("reset");
 const stat = document.getElementById("status");
@@ -19,7 +20,7 @@ cells.forEach(cell => cell.addEventListener("click", playerMove));
 function playerMove(e){
     const cell = e.target;
     const index = cell.dataset.index;
-    if(board[index] != "" || gameOver) return;
+    if(board[index] != "" || gameOver || botTimer) return;
 
     // خطوة اللاعب
     board[index] = "x";
@@ -40,11 +41,12 @@ function playerMove(e){
     }
     stat.innerHTML="Bot turn 🤖!";
 
-    // خطوة البوت بعد تأخير 500ms
-    setTimeout(botMove, 1000);
+    // خطوة البوت بعد تأخير 1000ms
+    botTimer = setTimeout(botMove, 1000);
 }
 
 function botMove(){
+    botTimer = null;
     if(gameOver) return;
 
     // اختيار خانة فارغة عشوائياً
@@ -78,6 +80,8 @@ function checkWin(player){
 
 // إعادة اللعبة
 resetBtn.addEventListener("click", ()=>{
+    clearTimeout(botTimer);
+    botTimer = null;
     board = ["","","","","","","","",""];
     cells.forEach(cell => cell.innerHTML = "");
     currentPlayer = "x";
